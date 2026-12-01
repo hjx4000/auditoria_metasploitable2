@@ -1,0 +1,17 @@
+root
+admin
+user
+guest
+test
+postgres
+msfadmin
+msfadmin
+administrator
+service
+nobody
+?
+bob
+terminal
+ssh
+usuario
+

@@ -1,0 +1,15 @@
+123456
+admin
+12345678
+000000
+qwerty
+password
+pass
+toor
+root
+msfadmin
+letmein
+postgress
+postgres
+12345
+
