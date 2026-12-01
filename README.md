@@ -29,7 +29,7 @@ Projeto prático desenvolvido durante o bootcamp de Cibersegurança (DIO + Santa
 - **Comandos e Observações:** Na enumeração prévia com `smbclient -L //192.168.1.216 -N` e `enum4linux -a 192.168.1.216`, confirmou-se sessão nula permitida (`''`), grupo de trabalho `WORKGROUP`, nome NetBIOS `METASPLOITABLE` e compartilhamentos como `print$`, `tmp`, `opt`, `IPC$` e `ADMIN$` (`Samba 3.0.20-Debian`). Após consultar as opções do módulo (`medusa -M smbnt -q`) e ajustar `usuarios.txt` e `senhas.txt`, executou-se `medusa -h 192.168.1.216 -U usuarios.txt -P senhas.txt -M smbnt -t 2`, obtendo a credencial válida **`msfadmin:msfadmin`** (`[SUCCESS (ADMIN$ - Access Allowed)]`). Na validação via `smbclient`, o acesso anônimo a `ADMIN$` foi negado (`NT_STATUS_ACCESS_DENIED`), a autenticação com `msfadmin%msfadmin` conectou ao recurso (com `NT_STATUS_NETWORK_ACCESS_DENIED` ao listar `ADMIN$` do tipo `IPC`), a listagem completa (`smbclient -L`) revelou também a partilha `msfadmin` (`Home Directories`) e a conexão a `//192.168.1.216/tmp` permitiu listar o conteúdo (`ls`) do diretório.
 - **Evidências:** `imagens/07a-enumeracao-smbclient-enum4linux.png`, `imagens/07b-enumeracao-enum4linux-netbios-sessao.png`, `imagens/08a-medusa-smbnt-opcoes.png`, `imagens/08b-medusa-smbnt-execucao.png` e `imagens/09-smbclient-acesso-msfadmin-tmp.png`.
 
-## 3. Recomendações de Mitigação (Hardening)
+## 3. Recomendações de Mitigação 
 As medidas abaixo correspondem diretamente às falhas exploradas durante os testes no ambiente:
 
 - **Contra credenciais fracas e tráfego em texto claro no FTP (`vsftpd`):**
